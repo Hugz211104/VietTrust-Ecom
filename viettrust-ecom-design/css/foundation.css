@@ -1,0 +1,41 @@
+/* FROZEN FOUNDATION TOKENS — DO NOT MODIFY */
+:root {
+  --color-primary: #ededed;
+  --color-secondary: #a1a1a6;
+  --color-accent: #f59e0b;
+  --color-bg: #141415;
+  --color-surface: #19191b;
+  --color-surface-deep: #0f0f10;
+  --color-surface-raised: #232325;
+  --color-hairline: rgba(237, 237, 237, 0.08);
+  --color-hairline-strong: rgba(237, 237, 237, 0.14);
+  --color-text: #ededed;
+  --color-text-secondary: #a1a1a6;
+  --color-text-muted: #85858b;
+  --color-positive: #4cc38a;
+  --color-positive-tint: rgba(76, 195, 138, 0.12);
+  --color-negative: #e5484d;
+  --color-negative-tint: rgba(229, 72, 77, 0.12);
+  --color-warning: #f59e0b;
+  --color-warning-tint: rgba(245, 158, 11, 0.12);
+
+  --font-heading: 'Space Grotesk', 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-body: 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', monospace;
+
+  --space-base: 4px;
+
+  --radius-1: 4px;
+  --radius-2: 8px;
+  --radius-3: 12px;
+  --radius-4: 16px;
+  --radius-5: 20px;
+  --radius-shell: 16px;
+  --radius-surface: 12px;
+  --radius-inset: 8px;
+  --radius-control: 8px;
+  --radius-tight: 4px;
+  --radius-pill: 9999px;
+
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}

@@ -1,0 +1,21 @@
+{
+  "app": "viettrust-ecom",
+  "platforms": ["desktop"],
+  "screens": [
+    "desktop-dashboard"
+  ],
+  "html": [
+    "desktop-dashboard.html"
+  ],
+  "css": [
+    "foundation.css",
+    "shared.css",
+    "desktop-dashboard.css"
+  ],
+  "js": [
+    "app.js",
+    "desktop-dashboard.js"
+  ],
+  "sharedCss": ["foundation.css", "shared.css"],
+  "sharedJs": ["app.js"]
+}

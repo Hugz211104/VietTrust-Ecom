@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>VietTrust-Ecom — Kiểm định đánh giá ảo, phân tích 6 khía cạnh ABSA và xếp hạng sản phẩm TMĐT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="../css/foundation.css" />
+  <link rel="stylesheet" href="../css/shared.css" />
+  <link rel="stylesheet" href="../css/desktop-dashboard.css" />
+</head>
+<body>
+  <div class="app-shell" data-ai-id="app-shell">
+    <!-- Persistent Desktop Sidebar (256px) -->
+    <aside class="desktop-sidebar" data-ai-id="sidebar-nav">
+      <div>
+        <div class="brand-lockup" data-ai-id="brand-lockup">
+          <div class="brand-mark" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24">
+              <path d="M12 3 4 7v6c0 5.25 3.4 9.74 8 11 4.6-1.26 8-5.75 8-11V7l-8-4Z" />
+              <path d="M9 12h6" />
+              <path d="M12 9v6" />
+            </svg>
+          </div>
+          <div>
+            <div class="brand-name">VietTrust-Ecom</div>
+            <div class="brand-subtitle">Kiểm định tín nhiệm TMĐT</div>
+          </div>
+        </div>
+
+        <nav class="desktop-nav-group" aria-label="Điều hướng phân hệ">
+          <div class="desktop-nav-label">Phân hệ kiểm định</div>
+          <div class="desktop-nav-stack">
+            <button type="button" class="desktop-nav-link active" data-view="view-leaderboard" aria-current="page">
+              <span class="desktop-nav-link-left">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 9v12"/></svg>
+                <span>Xếp hạng tín nhiệm</span>
+              </span>
+              <span class="keycap">Alt+1</span>
+            </button>
+
+            <button type="button" class="desktop-nav-link" data-view="view-inspector">
+              <span class="desktop-nav-link-left">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M3 12h18"/><circle cx="12" cy="12" r="3"/></svg>
+                <span>Hồ sơ mổ xẻ ABSA</span>
+              </span>
+              <span class="keycap">Alt+2</span>
+            </button>
+
+            <button type="button" class="desktop-nav-link" data-view="view-recommender">
+              <span class="desktop-nav-link-left">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><line x1="2" x2="6" y1="14" y2="14"/><line x1="10" x2="14" y1="8" y2="8"/><line x1="18" x2="22" y1="16" y2="16"/></svg>
+                <span>Đề xuất theo khía cạnh</span>
+              </span>
+              <span class="keycap">Alt+3</span>
+            </button>
+
+            <button type="button" class="desktop-nav-link" data-view="view-sandbox">
+              <span class="desktop-nav-link-left">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>
+                <span>Phòng thí nghiệm NLP</span>
+              </span>
+              <span class="keycap">Alt+4</span>
+            </button>
+
+            <button type="button" class="desktop-nav-link" data-view="view-experiments">
+              <span class="desktop-nav-link-left">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                <span>Thực nghiệm mô hình</span>
+              </span>
+              <span class="keycap">Alt+5</span>
+            </button>
+          </div>
+        </nav>
+
+        <div class="desktop-nav-group">
+          <div class="desktop-nav-label">Mẫu thu thập nhanh</div>
+          <div class="desktop-nav-stack">
+            <button type="button" class="desktop-nav-link" data-sample-url="https://shopee.vn/M%C3%A1y-%E1%BA%A3nh-Sony-Alpha-A7-Mark-III-(Body-Only)-Ch%C3%ADnh-H%C3%A3ng-i.84120.955102">
+              <span class="desktop-nav-link-left">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                <span>Sony Alpha A7 Mark III</span>
+              </span>
+            </button>
+            <button type="button" class="desktop-nav-link" data-sample-url="https://shopee.vn/%E1%BB%90ng-K%C3%ADnh-Lens-Sigma-24-70mm-F2.8-DG-DN-Art-For-Sony-E-Ch%C3%ADnh-H%C3%A3ng-i.84120.772190">
+              <span class="desktop-nav-link-left">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                <span>Lens Sigma 24-70mm F2.8</span>
+              </span>
+            </button>
+            <button type="button" class="desktop-nav-link" data-sample-url="https://tiki.vn/tai-nghe-bluetooth-p273258825.html">
+              <span class="desktop-nav-link-left">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                <span>Anker Soundcore (#273258825)</span>
+              </span>
+            </button>
+            <button type="button" class="desktop-nav-link" data-sample-url="https://shopee.vn/Tai-Nghe-TWS-Pro-Max-Gia-Re-i.882193.99481203">
+              <span class="desktop-nav-link-left">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                <span>Mẫu Shopee nghi vấn Seeding</span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button type="button" id="btnResetDataset" class="btn btn-secondary" style="width:100%;">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+          <span>Khôi phục dữ liệu gốc</span>
+        </button>
+        <a href="/docs" target="_blank" rel="noopener" class="btn btn-ghost" style="width:100%;">
+          <span>Tài liệu OpenAPI</span>
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Desktop Workspace -->
+    <div class="desktop-main">
+      <!-- Top Crawler & Status Toolbar -->
+      <header class="desktop-topbar" data-ai-id="topbar-crawler">
+        <div class="crawler-form">
+          <input
+            type="text"
+            id="crawlUrlInput"
+            class="form-input"
+            placeholder="Dán URL sản phẩm Tiki, Shopee, Lazada hoặc mã Product ID (Nhấn / để nhập nhanh)"
+            aria-label="Đường dẫn sản phẩm cần thu thập"
+          />
+          <button type="button" id="btnCrawlSubmit" class="btn btn-primary">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <span>Thu thập và kiểm định</span>
+          </button>
+        </div>
+
+        <div class="quick-presets-row" aria-label="Kiểm tra trạng thái giao diện">
+          <span class="text-muted" style="font-size:12px;">Trạng thái:</span>
+          <button type="button" class="btn btn-ghost btn-sm" data-trigger-state="success">Hoàn tất</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-trigger-state="loading">Đang xử lý</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-trigger-state="empty">Trống</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-trigger-state="error">Lỗi</button>
+        </div>
+      </header>
+
+      <main class="desktop-workspace" data-ai-id="page-root">
+        <!-- 4 Mandatory UX State Shells (Loading, Empty, Error, Success) -->
+        <section id="stateShellLoading" class="state-shell hidden" data-ai-id="state-loading" aria-live="polite">
+          <div class="state-shell-left">
+            <span class="status-tag tag-warning"><span class="status-dot"></span>Đang xử lý</span>
+            <span data-state-text class="text-secondary">Đang trích xuất 22 đặc trưng hành vi và phân tích 6 khía cạnh ABSA</span>
+          </div>
+          <div class="skeleton-block" aria-hidden="true"></div>
+        </section>
+
+        <section id="stateShellEmpty" class="state-shell hidden" data-ai-id="state-empty" aria-live="polite">
+          <div class="state-shell-left">
+            <span class="status-tag tag-neutral"><span class="status-dot"></span>Chưa có đầu vào</span>
+            <span data-state-text class="text-secondary">Nhập URL sản phẩm Tiki, Shopee, Lazada hoặc nạp mẫu kiểm định sẵn có</span>
+          </div>
+          <button type="button" id="btnStateLoadSample" class="btn btn-secondary btn-sm">Nạp sản phẩm mẫu Tiki</button>
+        </section>
+
+        <section id="stateShellError" class="state-shell hidden" data-ai-id="state-error" aria-live="assertive">
+          <div class="state-shell-left">
+            <span class="status-tag tag-negative"><span class="status-dot"></span>Gián đoạn kết nối</span>
+            <span data-state-text class="text-secondary">Không thể đọc phản hồi từ đường dẫn hoặc máy chủ phân tích</span>
+          </div>
+          <button type="button" id="btnStateRetry" class="btn btn-secondary btn-sm">Thử kết nối lại</button>
+        </section>
+
+        <section id="stateShellSuccess" class="state-shell" data-ai-id="state-success" aria-live="polite">
+          <div class="state-shell-left">
+            <span class="status-tag tag-positive"><span class="status-dot"></span>Sẵn sàng</span>
+            <span data-state-text class="text-secondary">Đã đồng bộ mô hình Hybrid NLP và cơ sở dữ liệu kiểm định đa sàn</span>
+          </div>
+          <span class="mono-num text-muted" style="font-size:12px;">Bayesian Shrinkage C = 3.5 · Prior = 3.85</span>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- VIEW 1: XẾP HẠNG TÍN NHIỆM & PHÁT HIỆN THAO TÚNG ĐIỂM SAO        -->
+        <!-- ================================================================ -->
+        <section id="view-leaderboard" class="view-section active" data-ai-id="leaderboard-section">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Kiểm định độ lệch điểm sao và xếp hạng tín nhiệm sản phẩm</h1>
+              <p class="page-subtitle">Loại bỏ bình luận Seeding tâng bốc và bình luận rác kiếm xu trước khi ước lượng điểm thực chất Bayes và hồ sơ cảm xúc 6 khía cạnh</p>
+            </div>
+            <div class="quick-presets-row">
+              <select id="filterPlatform" class="form-select" aria-label="Lọc theo sàn TMĐT">
+                <option value="ALL">Tất cả sàn TMĐT</option>
+              </select>
+              <select id="filterCategory" class="form-select" aria-label="Lọc theo ngành hàng">
+                <option value="ALL">Tất cả ngành hàng</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 4 Compact Number-Only Stat Cards -->
+          <div id="statStripContainer" class="stat-strip" data-ai-id="kpi-strip"></div>
+
+          <!-- Asymmetric 12-Col Split: 8 Cols Main Leaderboard Table + 4 Cols Forensic Breakdown -->
+          <div class="grid-12">
+            <div class="col-8 surface-card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Bảng đối chiếu điểm hiển thị gốc và điểm thực chất Bayes</h2>
+                  <p class="card-caption">Thước đo ΔR hiển thị mức độ thổi phồng điểm sao do chiến dịch Seeding hoặc bình luận nhận xu</p>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="forensic-table">
+                  <thead>
+                    <tr>
+                      <th class="num-col">#</th>
+                      <th>Sản phẩm và gian hàng</th>
+                      <th>Sàn</th>
+                      <th>Hiệu chỉnh Bayes (Thực chất / Gốc)</th>
+                      <th class="num-col">Tỷ lệ ảo / rác</th>
+                      <th class="num-col">Trust Score</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody id="leaderboardBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="col-4 surface-card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Phân bố cấu trúc nhãn đánh giá</h2>
+                  <p class="card-caption">Tỷ trọng 4 lớp phân loại trên tập dữ liệu kiểm định</p>
+                </div>
+              </div>
+              <div id="forensicSideSummary"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- VIEW 2: HỒ SƠ MỔ XẺ SẢN PHẨM & BIỂU ĐỒ RADAR 6 KHÍA CẠNH ABSA    -->
+        <!-- ================================================================ -->
+        <section id="view-inspector" class="view-section" data-ai-id="inspector-section">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Hồ sơ mổ xẻ cảm xúc 6 khía cạnh và giải thích bằng chứng XAI</h1>
+              <p class="page-subtitle">Tách mệnh đề tương phản tiếng Việt để chấm điểm độc lập từng khía cạnh và truy vết nguyên nhân gắn cờ đánh giá ảo</p>
+            </div>
+            <div>
+              <select id="inspectorProductSelect" class="form-select" style="min-width: 360px;" aria-label="Chọn sản phẩm kiểm định"></select>
+            </div>
+          </div>
+
+          <div class="grid-12">
+            <div class="col-5 surface-card" id="inspectorSummaryPanel"></div>
+
+            <div class="col-7 surface-card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Biểu đồ Radar 6 khía cạnh cảm xúc (Vietnamese ABSA)</h2>
+                  <p class="card-caption">Tổng hợp có trọng số theo độ tin cậy w_i của từng bình luận, triệt tiêu nhiễu từ Seeding</p>
+                </div>
+              </div>
+              <div class="radar-split">
+                <div id="radarSvgContainer" class="radar-canvas"></div>
+                <div id="aspectBarsContainer" class="aspect-stack"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Thêm bình luận mới trực tiếp để kiểm chứng cập nhật Bayesian Trust Score -->
+          <div class="surface-card" style="margin-bottom: 24px;">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Thử nghiệm chèn bình luận mới vào hồ sơ sản phẩm</h2>
+                <p class="card-caption">Hệ thống tự động tính lại độ tương đồng Cosine chéo, mật độ thời gian và cập nhật điểm tín nhiệm tức thì</p>
+              </div>
+            </div>
+            <div style="display:grid; grid-template-columns: 200px 150px auto auto 1fr auto; gap:10px; align-items:center;">
+              <input type="text" id="newRevAuthor" class="form-input" value="Hội đồng chấm ĐATN" aria-label="Tên người đánh giá" />
+              <select id="newRevStar" class="form-select" aria-label="Số sao">
+                <option value="5">5.0 sao</option>
+                <option value="4">4.0 sao</option>
+                <option value="3">3.0 sao</option>
+                <option value="2">2.0 sao</option>
+                <option value="1">1.0 sao</option>
+              </select>
+              <label style="display:flex; align-items:center; gap:6px; font-size:13px; color:var(--color-text-secondary);">
+                <input type="checkbox" id="newRevVerified" checked /> Đã mua
+              </label>
+              <label style="display:flex; align-items:center; gap:6px; font-size:13px; color:var(--color-text-secondary);">
+                <input type="checkbox" id="newRevMedia" checked /> Có ảnh
+              </label>
+              <input type="text" id="newRevText" class="form-input" placeholder="Nhập nhận xét tiếng Việt (VD: Máy chạy êm, hàng auth nhưng giao hàng quá chậm)" aria-label="Nội dung bình luận mới" />
+              <button type="button" id="btnSubmitNewReview" class="btn btn-primary">Ghi nhận và tính lại</button>
+            </div>
+          </div>
+
+          <!-- Danh sách bình luận kèm lọc sạch -->
+          <div class="surface-card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Nhật ký bình luận và bằng chứng giải thích mô hình (XAI)</h2>
+                <p class="card-caption">Lọc riêng các đánh giá thực chất hoặc kiểm tra các bình luận bị gắn cờ Seeding và rác kiếm xu</p>
+              </div>
+              <div class="filter-bar">
+                <button type="button" class="btn btn-secondary btn-sm" data-review-filter="ALL">Tất cả</button>
+                <button type="button" class="btn btn-ghost btn-sm" data-review-filter="AUTHENTIC">Chỉ đánh giá thật</button>
+                <button type="button" class="btn btn-ghost btn-sm" data-review-filter="SEEDING">Seeding / Buff đơn</button>
+                <button type="button" class="btn btn-ghost btn-sm" data-review-filter="SPAM_REWARD">Rác kiếm xu</button>
+                <button type="button" class="btn btn-ghost btn-sm" data-review-filter="UNVERIFIED_ATTACK">Công kích chưa xác thực</button>
+              </div>
+            </div>
+            <div id="inspectorReviewsList" class="review-stream"></div>
+          </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- VIEW 3: ĐỀ XUẤT SẢN PHẨM CÁ NHÂN HÓA THEO KHÍA CẠNH              -->
+        <!-- ================================================================ -->
+        <section id="view-recommender" class="view-section" data-ai-id="recommender-section">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Đề xuất sản phẩm cá nhân hóa theo vector trọng số 6 khía cạnh</h1>
+              <p class="page-subtitle">Kết hợp mức độ khớp nhu cầu khía cạnh của người mua (55%) với chỉ số tín nhiệm chống Seeding (45%)</p>
+            </div>
+            <div class="quick-presets-row">
+              <button type="button" class="btn btn-secondary btn-sm" data-persona="BALANCED">Cân bằng</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-persona="QUALITY_AUTH">Chất lượng và chính hãng</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-persona="STUDENT_PRICE">Tối ưu hiệu năng / giá</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-persona="GIFT_FAST">Quà tặng (Đóng gói và giao nhanh)</button>
+            </div>
+          </div>
+
+          <div class="grid-12">
+            <div class="col-4 surface-card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Cấu hình trọng số khía cạnh</h2>
+                  <p class="card-caption">Điều chỉnh mức độ ưu tiên cho từng tiêu chí</p>
+                </div>
+              </div>
+
+              <div class="slider-stack">
+                <div class="slider-group">
+                  <div class="slider-head"><span>Chất lượng và hiệu năng (QUALITY)</span><span id="val_QUALITY" class="mono-num">30%</span></div>
+                  <input type="range" id="weight_QUALITY" min="0" max="100" value="30" class="range-input" />
+                </div>
+                <div class="slider-group">
+                  <div class="slider-head"><span>Độ chính hãng và uy tín (AUTHENTICITY)</span><span id="val_AUTHENTICITY" class="mono-num">25%</span></div>
+                  <input type="range" id="weight_AUTHENTICITY" min="0" max="100" value="25" class="range-input" />
+                </div>
+                <div class="slider-group">
+                  <div class="slider-head"><span>Giá cả và khuyến mãi (PRICE)</span><span id="val_PRICE" class="mono-num">20%</span></div>
+                  <input type="range" id="weight_PRICE" min="0" max="100" value="20" class="range-input" />
+                </div>
+                <div class="slider-group">
+                  <div class="slider-head"><span>Dịch vụ và bảo hành (SERVICE)</span><span id="val_SERVICE" class="mono-num">10%</span></div>
+                  <input type="range" id="weight_SERVICE" min="0" max="100" value="10" class="range-input" />
+                </div>
+                <div class="slider-group">
+                  <div class="slider-head"><span>Đóng gói và ngoại quan (PACKAGING)</span><span id="val_PACKAGING" class="mono-num">8%</span></div>
+                  <input type="range" id="weight_PACKAGING" min="0" max="100" value="8" class="range-input" />
+                </div>
+                <div class="slider-group">
+                  <div class="slider-head"><span>Vận chuyển và giao hàng (SHIPPING)</span><span id="val_SHIPPING" class="mono-num">7%</span></div>
+                  <input type="range" id="weight_SHIPPING" min="0" max="100" value="7" class="range-input" />
+                </div>
+
+                <div style="border-top:1px solid var(--color-hairline); padding-top:16px;">
+                  <div class="slider-head" style="margin-bottom:6px;">
+                    <span>Ngành hàng</span>
+                  </div>
+                  <select id="recCategorySelect" class="form-select" style="width:100%; margin-bottom:14px;">
+                    <option value="ALL">Tất cả ngành hàng</option>
+                  </select>
+
+                  <div class="slider-head">
+                    <span>Ngưỡng Trust Score tối thiểu</span>
+                    <span id="val_minTrust" class="mono-num">60</span>
+                  </div>
+                  <input type="range" id="recMinTrust" min="0" max="85" value="60" class="range-input" style="margin-top:6px;" />
+                </div>
+
+                <button type="button" id="btnRunRecommender" class="btn btn-primary" style="width:100%;">
+                  Tái xếp hạng và đề xuất
+                </button>
+              </div>
+            </div>
+
+            <div class="col-8 surface-card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Danh sách sản phẩm đề xuất theo hồ sơ ưu tiên</h2>
+                  <p class="card-caption">Các gian hàng không đạt ngưỡng tín nhiệm chống Seeding đã bị loại tự động</p>
+                </div>
+              </div>
+              <div id="recommendationResults"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- VIEW 4: PHÒNG THÍ NGHIỆM NLP TIẾNG VIỆT TRỰC TIẾP (SANDBOX)      -->
+        <!-- ================================================================ -->
+        <section id="view-sandbox" class="view-section" data-ai-id="sandbox-section">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Phòng thí nghiệm xử lý ngôn ngữ tự nhiên tiếng Việt</h1>
+              <p class="page-subtitle">Kiểm thử trực tiếp quy trình giải mã Teencode, tách mệnh đề tương phản, trích xuất 22 đặc trưng hành vi và phân loại 6 khía cạnh</p>
+            </div>
+            <div class="quick-presets-row">
+              <button type="button" class="btn btn-secondary btn-sm" data-sandbox-preset="CONTRAST_AUTH">Mẫu câu ghép tương phản</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-sandbox-preset="SEEDING_PR">Mẫu Seeding tâng bốc</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-sandbox-preset="SPAM_COIN">Mẫu rác kiếm xu</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-sandbox-preset="UNVERIFIED_ATK">Mẫu công kích chưa xác thực</button>
+            </div>
+          </div>
+
+          <div class="surface-card" style="margin-bottom: 24px;">
+            <textarea
+              id="sandboxTextInput"
+              class="form-textarea"
+              rows="3"
+              style="width:100%; margin-bottom:12px;"
+              aria-label="Văn bản bình luận kiểm thử"
+            >Sp dùng rất mượt, pin trâu, hàng auth nguyên seal nhưng giao hg qá chậm và vỏ hộp bị móp 1 góc, bù lại nv cskh tư vấn nhiệt tình</textarea>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+              <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
+                <label style="display:flex; align-items:center; gap:8px; font-size:13px; color:var(--color-text-secondary);">
+                  <span>Điểm sao:</span>
+                  <select id="sandboxStar" class="form-select">
+                    <option value="5">5.0 sao</option>
+                    <option value="4" selected>4.0 sao</option>
+                    <option value="3">3.0 sao</option>
+                    <option value="2">2.0 sao</option>
+                    <option value="1">1.0 sao</option>
+                  </select>
+                </label>
+                <label style="display:flex; align-items:center; gap:6px; font-size:13px; color:var(--color-text-secondary);">
+                  <input type="checkbox" id="sandboxVerified" checked /> Đã xác thực mua hàng (is_verified_purchase)
+                </label>
+                <label style="display:flex; align-items:center; gap:6px; font-size:13px; color:var(--color-text-secondary);">
+                  <input type="checkbox" id="sandboxMedia" checked /> Đính kèm ảnh/video thực tế
+                </label>
+              </div>
+              <button type="button" id="btnRunSandbox" class="btn btn-primary">Chạy phân tích NLP và XAI</button>
+            </div>
+          </div>
+
+          <div id="sandboxOutputContainer"></div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- VIEW 5: THỰC NGHIỆM MÔ HÌNH & CƠ SỞ TOÁN HỌC ĐỒ ÁN TỐT NGHIỆP    -->
+        <!-- ================================================================ -->
+        <section id="view-experiments" class="view-section" data-ai-id="experiments-section">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Báo cáo thực nghiệm mô hình và nghiên cứu cắt giảm (Ablation Study)</h1>
+              <p class="page-subtitle">Đánh giá chéo 4-Fold Stratified Cross-Validation trên 4 lớp phân loại và kiến trúc mở rộng Multi-Task PhoBERT</p>
+            </div>
+          </div>
+
+          <div class="surface-card" style="margin-bottom: 24px;">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Bảng đối sánh hiệu năng các kiến trúc mô hình (Ablation Study)</h2>
+                <p class="card-caption">So sánh giữa mô hình văn bản thuần túy, đặc trưng hành vi thuần túy và kiến trúc lai đề xuất</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="forensic-table">
+                <thead>
+                  <tr>
+                    <th>Kiến trúc mô hình</th>
+                    <th class="num-col">Accuracy</th>
+                    <th class="num-col">Macro-Precision</th>
+                    <th class="num-col">Macro-Recall</th>
+                    <th class="num-col">Macro-F1</th>
+                  </tr>
+                </thead>
+                <tbody id="ablationTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="grid-12">
+            <div class="col-7 surface-card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Độ đo chi tiết trên từng lớp phân loại</h2>
+                  <p class="card-caption">Đánh giá khả năng phân tách giữa Seeding tâng bốc và bình luận rác kiếm xu</p>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="forensic-table">
+                  <thead>
+                    <tr>
+                      <th>Nhãn phân loại</th>
+                      <th class="num-col">Precision</th>
+                      <th class="num-col">Recall</th>
+                      <th class="num-col">F1-Score</th>
+                      <th class="num-col">Support</th>
+                    </tr>
+                  </thead>
+                  <tbody id="perClassTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="col-5 surface-card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Ma trận nhầm lẫn (Confusion Matrix)</h2>
+                  <p class="card-caption">Phân bố dự đoán thực nghiệm trên 4 lớp</p>
+                </div>
+              </div>
+              <div id="confusionMatrixContainer"></div>
+            </div>
+          </div>
+
+          <div class="grid-12">
+            <div class="col-6 surface-card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Kiến trúc huấn luyện sâu Multi-Task PhoBERT</h2>
+                  <p class="card-caption">Kết hợp biểu diễn ngữ cảnh tiếng Việt và vector 22 đặc trưng hành vi</p>
+                </div>
+              </div>
+              <div id="phobertArchContainer"></div>
+            </div>
+
+            <div class="col-6 surface-card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Hệ thống công thức toán học cốt lõi</h2>
+                  <p class="card-caption">Cài đặt trực tiếp trong phân hệ xếp hạng tín nhiệm Bayesian</p>
+                </div>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                <div class="inset-panel">
+                  <div class="text-muted" style="font-size:12px;">1. Trọng số tín nhiệm của bình luận thứ i</div>
+                  <div class="mono-num text-primary" style="margin-top:2px;">w_i = (1 - P_fake(d_i))^1.5 * (0.65 + 0.35 * v_i) * (1 + 0.08 * |A(d_i)|)</div>
+                </div>
+                <div class="inset-panel">
+                  <div class="text-muted" style="font-size:12px;">2. Điểm sao thực chất hiệu chỉnh Bayes</div>
+                  <div class="mono-num text-primary" style="margin-top:2px;">R_trust(p) = (C * mu_prior + sum(w_i * r_i_cal)) / (C + sum(w_i))</div>
+                </div>
+                <div class="inset-panel">
+                  <div class="text-muted" style="font-size:12px;">3. Chỉ số tín nhiệm tổng hợp (Trust Score)</div>
+                  <div class="mono-num text-primary" style="margin-top:2px;">TS(p) = 100 * [0.38(R_trust/5) + 0.27(1 - rho_fake) + 0.15(Consist) + 0.20(S_Core/5)] - Penalty</div>
+                </div>
+                <div class="inset-panel">
+                  <div class="text-muted" style="font-size:12px;">4. Hàm mục tiêu đề xuất theo khía cạnh người mua</div>
+                  <div class="mono-num text-accent" style="margin-top:2px; color:var(--color-accent);">RecScore(p | theta) = 0.55 * sum(theta_a * S_p(a)_100) + 0.45 * TS(p)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/app.js"></script>
+  <script src="../js/desktop-dashboard.js"></script>
+</body>
+</html>
