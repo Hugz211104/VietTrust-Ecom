@@ -10,6 +10,10 @@ Kiểm tra toàn bộ 5 phân hệ:
 
 import os
 import sys
+import subprocess
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if BASE_DIR not in sys.path:
@@ -172,8 +176,35 @@ def run_all_tests() -> None:
         f"'{cam_eval['name']}' (Giá: {cam_eval['price_vnd']:,}đ, Trust: {cam_eval['trust_score']}/100) | "
         f"'{lens_eval['name']}' (Giá: {lens_eval['price_vnd']:,}đ, Trust: {lens_eval['trust_score']}/100)"
     )
+
+    # 8. Kiểm thử Cloudflare Worker Backend (`src/worker.mjs`) trực tiếp trên Node.js runtime
+    node_check = subprocess.run(
+        [
+            "node",
+            "--input-type=module",
+            "-e",
+            (
+                "import worker from './src/worker.mjs';"
+                "const r1 = await worker.fetch(new Request('https://viettrust-ecom.workers.dev/api/dashboard'), {});"
+                "const d1 = await r1.json();"
+                "if (d1.kpis.total_products < 10) process.exit(1);"
+                "const r2 = await worker.fetch(new Request('https://viettrust-ecom.workers.dev/api/crawl', {"
+                "  method: 'POST', body: JSON.stringify({url_or_id: 'https://shopee.vn/M%C3%A1y-%E1%BA%A3nh-Sony-Alpha-A7-Mark-III-(Body-Only)-Ch%C3%ADnh-H%C3%A3ng-i.84120.955102'})"
+                "}), {});"
+                "const d2 = await r2.json();"
+                "if (d2.name.includes('%') || d2.price_vnd < 30000000) process.exit(2);"
+                "console.log('Worker API OK:', d1.kpis.total_products, 'products,', d2.name, d2.price_vnd);"
+            ),
+        ],
+        cwd=BASE_DIR,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+    )
+    assert node_check.returncode == 0, f"Cloudflare Worker test failed: {node_check.stderr}"
+    print(f"[PASS 8/8] Kiểm thử Cloudflare Worker Edge Backend (src/worker.mjs): {node_check.stdout.strip()}")
     print("=" * 75)
-    print("🎉 TẤT CẢ 7/7 BÀI KIỂM THỬ HỆ THỐNG, MÁY ẢNH/LENS & GIAO DIỆN ĐỀU ĐẠT 100%!")
+    print("🎉 TẤT CẢ 8/8 BÀI KIỂM THỬ HỆ THỐNG, WORKER EDGE & GIAO DIỆN ĐỀU ĐẠT 100%!")
     print("=" * 75)
 
 

@@ -13,9 +13,10 @@
     "desktop-dashboard.css"
   ],
   "js": [
+    "edge-backend.js",
     "app.js",
     "desktop-dashboard.js"
   ],
   "sharedCss": ["foundation.css", "shared.css"],
-  "sharedJs": ["app.js"]
+  "sharedJs": ["edge-backend.js", "app.js"]
 }
